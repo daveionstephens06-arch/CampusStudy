@@ -1,0 +1,32 @@
+﻿@model IEnumerable<CampusStudy.Models.TutoringSession>
+@{
+    ViewData["Title"] = "Tutoring Sessions";
+}
+
+<h1>@ViewData["PageHeader"]</h1>
+<p class="text-muted">Average Session Length: <strong>@ViewBag.AvgDuration mins</strong></p>
+
+<form method="get" asp-controller="Sessions" asp-action="Index" class="row g-2 mb-3">
+    <div class="col-auto">
+        <input type="text" name="search_text" class="form-control" placeholder="Search topic or course..." />
+    </div>
+    <div class="col-auto">
+        <select name="subject_id" asp-items="ViewBag.Subjects" class="form-select">
+            <option value="">All Subjects</option>
+        </select>
+    </div>
+    <div class="col-auto">
+        <select name="sort_by" class="form-select">
+            <option value="date">Sort by Start Time</option>
+            <option value="subject">Sort by Course Code</option>
+        </select>
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-outline-primary">Filter</button>
+    </div>
+</form>
+
+@foreach (var session in Model)
+{
+    <partial name="_SessionCard" model="session" />
+}

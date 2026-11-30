@@ -1,0 +1,16 @@
+﻿@model CampusStudy.Models.Subject
+@{
+    ViewData["Title"] = "Edit Subject";
+}
+<h1>Edit Subject</h1>
+<form method="post" asp-controller="Subjects" asp-action="Update" asp-route-id="@Model.SubjectId">
+    <input type="hidden" asp-for="SubjectId" />
+    <div class="mb-3"><label asp-for="CourseCode" class="form-label"></label><input asp-for="CourseCode" class="form-control" /><span asp-validation-for="CourseCode" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="Title" class="form-label"></label><input asp-for="Title" class="form-control" /><span asp-validation-for="Title" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="Department" class="form-label"></label><input asp-for="Department" class="form-control" /><span asp-validation-for="Department" class="text-danger"></span></div>
+    <button type="submit" class="btn btn-primary">Update Subject</button>
+    <a asp-controller="Sessions" asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

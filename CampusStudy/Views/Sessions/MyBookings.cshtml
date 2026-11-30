@@ -1,0 +1,44 @@
+﻿@model IEnumerable<CampusStudy.Models.SessionBooking>
+@{
+    ViewData["Title"] = "My Bookings";
+}
+
+<h1>My Bookings</h1>
+
+@if (!Model.Any())
+{
+    <p class="text-muted">You have no study session bookings yet. Browse <a asp-action="Index">Tutoring Sessions</a> to reserve a seat.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Course</th>
+                <th>Topic</th>
+                <th>Room</th>
+                <th>Start Time</th>
+                <th>Status</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var booking in Model)
+            {
+                <tr>
+                    <td>@booking.TutoringSession?.Subject?.CourseCode</td>
+                    <td>@booking.TutoringSession?.Topic</td>
+                    <td>@booking.TutoringSession?.StudyRoom?.RoomCode</td>
+                    <td>@booking.TutoringSession?.StartTime.ToString("MMM dd, yyyy h:mm tt")</td>
+                    <td><span class="badge bg-success">@booking.Status</span></td>
+                    <td>
+                        <form asp-action="CancelBooking" method="post">
+                            <input type="hidden" name="bookingId" value="@booking.SessionBookingId" />
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Cancel</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

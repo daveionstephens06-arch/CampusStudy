@@ -1,0 +1,61 @@
+﻿@model CampusStudy.Models.TutoringSession
+@{
+    ViewData["Title"] = "Edit Session";
+}
+
+<h1>Edit Tutoring Session</h1>
+
+<form method="post" asp-controller="Sessions" asp-action="Update" asp-route-id="@Model.TutoringSessionId">
+    <input type="hidden" asp-for="TutoringSessionId" />
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="Topic" class="form-label"></label>
+        <input asp-for="Topic" class="form-control" />
+        <span asp-validation-for="Topic" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="SubjectId" class="form-label">Subject</label>
+        <select asp-for="SubjectId" asp-items="ViewBag.Subjects" class="form-select"></select>
+        <span asp-validation-for="SubjectId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="StudyRoomId" class="form-label">Study Room</label>
+        <select asp-for="StudyRoomId" asp-items="ViewBag.StudyRooms" class="form-select"></select>
+        <span asp-validation-for="StudyRoomId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="StartTime" class="form-label"></label>
+        <input asp-for="StartTime" type="datetime-local" class="form-control" />
+        <span asp-validation-for="StartTime" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="DurationMins" class="form-label">Duration (Minutes)</label>
+        <input asp-for="DurationMins" class="form-control" />
+        <span asp-validation-for="DurationMins" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Notes" class="form-label"></label>
+        <input asp-for="Notes" class="form-control" />
+        <span asp-validation-for="Notes" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Update Session</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        $.validator.addMethod("futuredate", function (value) {
+            if (!value) return true;
+            return new Date(value) > new Date();
+        });
+        $.validator.unobtrusive.adapters.addBool("futuredate");
+    </script>
+}

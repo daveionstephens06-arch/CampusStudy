@@ -1,0 +1,13 @@
+﻿@model CampusStudy.Models.TutoringSession
+@{
+    ViewData["Title"] = "Delete Session";
+}
+
+<h1>Delete "@Html.DisplayFor(m => m.Topic)"?</h1>
+<p>Subject: @Model.Subject?.CourseCode | Room: @Model.StudyRoom?.RoomCode</p>
+
+<form method="post" asp-controller="Sessions" asp-action="Delete" asp-route-id="@Model.TutoringSessionId">
+    <input type="hidden" asp-for="TutoringSessionId" />
+    <button type="submit" class="btn btn-danger">Confirm Delete</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

@@ -1,0 +1,35 @@
+﻿@model CampusStudy.Models.StudyRoom
+@{
+    ViewData["Title"] = "Add Study Room";
+}
+
+<h1>Add Study Room</h1>
+
+<form method="post" asp-controller="StudyRooms" asp-action="Add">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="RoomCode" class="form-label"></label>
+        <input asp-for="RoomCode" class="form-control" />
+        <span asp-validation-for="RoomCode" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Building" class="form-label"></label>
+        <input asp-for="Building" class="form-control" />
+        <span asp-validation-for="Building" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="MaxCapacity" class="form-label"></label>
+        <input asp-for="MaxCapacity" class="form-control" />
+        <span asp-validation-for="MaxCapacity" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save Room</button>
+    <a asp-controller="Sessions" asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

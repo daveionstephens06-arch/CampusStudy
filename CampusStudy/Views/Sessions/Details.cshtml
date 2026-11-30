@@ -1,0 +1,64 @@
+﻿@model CampusStudy.Models.TutoringSession
+@{
+    ViewData["Title"] = "Session Details";
+    int confirmedCount = Model.SessionBookings.Count(b => b.Status == "Confirmed");
+    int maxCap = Model.StudyRoom?.MaxCapacity ?? 0;
+}
+
+<h1>@Html.DisplayFor(m => m.Topic)</h1>
+<dl class="row">
+    <dt class="col-sm-3">Subject</dt>
+    <dd class="col-sm-9">
+        @Model.Subject?.CourseCode — @Model.Subject?.Title
+        @if (User.IsInRole("Admin") && Model.Subject != null)
+        {
+            <a asp-controller="Subjects" asp-action="Edit" asp-route-id="@Model.SubjectId" class="ms-2 small">(Edit Subject)</a>
+        }
+    </dd>
+
+    <dt class="col-sm-3">Study Room</dt>
+    <dd class="col-sm-9">
+        @Model.StudyRoom?.RoomCode (@Model.StudyRoom?.Building)
+        @if (User.IsInRole("Admin") && Model.StudyRoom != null)
+        {
+            <a asp-controller="StudyRooms" asp-action="Edit" asp-route-id="@Model.StudyRoomId" class="ms-2 small">(Edit Room)</a>
+        }
+    </dd>
+
+    <dt class="col-sm-3">Start Time</dt>
+    <dd class="col-sm-9">@Model.StartTime.ToString("f")</dd>
+
+    <dt class="col-sm-3">Duration</dt>
+    <dd class="col-sm-9">@Model.DurationMins minutes</dd>
+
+    <dt class="col-sm-3">Seats Reserved</dt>
+    <dd class="col-sm-9">@confirmedCount / @maxCap</dd>
+
+    @if (!string.IsNullOrWhiteSpace(Model.Notes))
+    {
+        <dt class="col-sm-3">Notes</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(m => m.Notes)</dd>
+    }
+</dl>
+
+<div class="mb-4">
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <form asp-controller="Sessions" asp-action="BookSeat" method="post" class="d-inline">
+            <input type="hidden" name="sessionId" value="@Model.TutoringSessionId" />
+            <button type="submit" class="btn btn-success" @(confirmedCount >= maxCap ? "disabled" : "")>
+                @(confirmedCount >= maxCap ? "Session Full" : "Reserve a Seat")
+            </button>
+        </form>
+    }
+    else
+    {
+        <a asp-controller="Account" asp-action="Login" class="btn btn-primary">Log in to Reserve a Seat</a>
+    }
+
+    @if (User.IsInRole("Admin"))
+    {
+        <a asp-action="Edit" asp-route-id="@Model.TutoringSessionId" class="btn btn-warning">Edit Session</a>
+    }
+    <a asp-action="Index" class="btn btn-secondary">Back to Sessions</a>
+</div>

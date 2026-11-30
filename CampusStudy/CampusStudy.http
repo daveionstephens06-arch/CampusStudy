@@ -1,0 +1,76 @@
+@CampusStudy_HostAddress = https://localhost:7231
+
+### 1. Login as Admin to get JWT Token
+POST {{CampusStudy_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@campusstudy.local",
+  "password": "TestPassword123!"
+}
+
+### 2. GET all sessions (200 OK - Public)
+GET {{CampusStudy_HostAddress}}/api/sessions
+
+### 3. GET single session (200 OK)
+GET {{CampusStudy_HostAddress}}/api/sessions/1
+
+### 4. GET missing session (404 Not Found)
+GET {{CampusStudy_HostAddress}}/api/sessions/999
+
+### 5. POST without token (401 Unauthorized)
+POST {{CampusStudy_HostAddress}}/api/sessions
+Content-Type: application/json
+
+{
+  "topic": "Unauthorized Session",
+  "startTime": "2026-12-20T14:00:00",
+  "durationMins": 60,
+  "subjectId": 1,
+  "studyRoomId": 1
+}
+
+### 6. POST with Admin token (201 Created - paste token from request #1)
+@token = PASTE_YOUR_JWT_TOKEN_HERE
+POST {{CampusStudy_HostAddress}}/api/sessions
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "topic": "Data Structures Midterm Prep",
+  "startTime": "2026-12-20T14:00:00",
+  "durationMins": 90,
+  "notes": "Bring past papers",
+  "subjectId": 1,
+  "studyRoomId": 1
+}
+
+### 7. POST invalid SubjectId (400 ValidationProblem)
+POST {{CampusStudy_HostAddress}}/api/sessions
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "topic": "Bad Subject Test",
+  "startTime": "2026-12-21T10:00:00",
+  "durationMins": 60,
+  "subjectId": 999,
+  "studyRoomId": 1
+}
+
+### 8. PUT update session (204 No Content)
+PUT {{CampusStudy_HostAddress}}/api/sessions/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "topic": "Updated SQL Joins Review",
+  "startTime": "2026-12-10T14:00:00",
+  "durationMins": 90,
+  "subjectId": 1,
+  "studyRoomId": 1
+}
+
+### 9. DELETE session (204 No Content)
+DELETE {{CampusStudy_HostAddress}}/api/sessions/3
+Authorization: Bearer {{token}}
