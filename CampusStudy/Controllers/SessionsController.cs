@@ -23,7 +23,6 @@ namespace CampusStudy.Controllers
             _logger = logger;
         }
 
-        // VISITOR + AUTHENTICATED: List, Search, Filter & Sort (Eager Loading via Include)
         [AllowAnonymous]
         [HttpGet]
         public async Task<IActionResult> Index(int? subject_id, string? search_text, string? sort_by)
@@ -49,7 +48,6 @@ namespace CampusStudy.Controllers
             return View(await query.ToListAsync());
         }
 
-        // VISITOR + AUTHENTICATED: Details (Demonstrates Lazy Loading on SessionBookings)
         [AllowAnonymous]
         [HttpGet]
         public IActionResult Details(int id)
@@ -59,7 +57,6 @@ namespace CampusStudy.Controllers
             return View(session);
         }
 
-        // RAW SQL vs LINQ Comparison (Section A)
         [AllowAnonymous]
         [HttpGet]
         public async Task<IActionResult> RawSqlCompare()
@@ -76,7 +73,6 @@ namespace CampusStudy.Controllers
             return View();
         }
 
-        // STUDENT: Book a Seat (Enforces room capacity & prevents duplicate bookings)
         [Authorize]
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -121,7 +117,6 @@ namespace CampusStudy.Controllers
             return RedirectToAction(nameof(MyBookings));
         }
 
-        // STUDENT: 'My Bookings' Dashboard (User-scoped records only)
         [Authorize]
         [HttpGet]
         public async Task<IActionResult> MyBookings()
@@ -139,7 +134,6 @@ namespace CampusStudy.Controllers
             return View(bookings);
         }
 
-        // STUDENT: Cancel Own Booking
         [Authorize]
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -157,7 +151,6 @@ namespace CampusStudy.Controllers
             return RedirectToAction(nameof(MyBookings));
         }
 
-        // ADMIN: Create, Edit, Delete TutoringSessions
         [Authorize(Roles = "Admin")]
         [HttpGet]
         public IActionResult New()

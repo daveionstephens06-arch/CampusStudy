@@ -109,7 +109,6 @@ app.UseAuthorization();
 app.MapControllers();
 app.MapRazorPages();
 
-// Custom conventional route with :int constraint and custom default (action = "Index")
 app.MapControllerRoute(
     name: "sessions_route",
     pattern: "Sessions/{action=Index}/{id:int?}",
