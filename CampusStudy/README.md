@@ -49,6 +49,7 @@
 
 ## Deployment & Demo Video
 - **IIS Deployment:** Published and hosted locally on Windows Internet Information Services (IIS) (`http://localhost:8001`) using the ASP.NET Core Windows Hosting Bundle and a shared SQL Server LocalDB instance.
+- **Demo Video:** https://youtu.be/tTwoH1ae4PI
 
 ---
 
